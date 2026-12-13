@@ -1,0 +1,37 @@
+{
+  "app-name": "GlowSoporte",
+  "override-settings": {
+    "custom-rendezvous-server": "soporte.glowcreativa.com",
+    "relay-server": "soporte.glowcreativa.com",
+    "key": "KrwL0Q8tG+x9EB8wIrdJmKYsrY0N3nN1iOk5uh1nfcA=",
+    "api-server": "https://soporte.glowcreativa.com",
+    "allow-hide-cm": "N",
+    "allow-deep-link-server-settings": "N",
+    "allow-deep-link-password": "N",
+    "hide-server-settings": "Y",
+    "hide-proxy-settings": "Y",
+    "hide-websocket-settings": "Y",
+    "disable-change-id": "Y",
+    "enable-lan-discovery": "N",
+    "direct-server": "N",
+    "enable-check-update": "N",
+    "allow-auto-update": "N",
+    "enable-tunnel": "N",
+    "hide-tcp-tunneling-menu": "Y",
+    "hide-toolbar-tcp-tunneling": "Y",
+    "allow-only-conn-window-open": "N"
+  },
+  "default-settings": {
+    "verification-method": "use-permanent-password",
+    "approve-mode": "password",
+    "enable-trusted-devices": "Y",
+    "trusted-device-expiration-days": "30",
+    "allow-auto-disconnect": "Y",
+    "auto-disconnect-timeout": "30",
+    "allow-remote-config-modification": "Y",
+    "enable-record-session": "Y",
+    "allow-auto-record-outgoing": "Y",
+    "lang": "es",
+    "theme": "light"
+  }
+}

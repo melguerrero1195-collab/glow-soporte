@@ -2516,6 +2516,11 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 }
 
 pub fn load_custom_client() {
+    // Glow Soporte: la configuracion va dentro del binario. Si se aplica, no se lee ningun
+    // custom.txt externo, asi nadie puede redirigir el cliente a otro servidor.
+    if apply_glow_branding() {
+        return;
+    }
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
@@ -2627,12 +2632,32 @@ pub fn read_custom_client(config: &str) {
         log::error!("Failed to dec custom client config");
         return;
     };
-    let Ok(mut data) =
+    let Ok(data) =
         serde_json::from_slice::<std::collections::HashMap<String, serde_json::Value>>(&data)
     else {
         log::error!("Failed to parse custom client config");
         return;
     };
+    apply_custom_client_data(data);
+}
+
+// Glow Soporte: configuracion de marca compilada dentro del programa.
+const GLOW_CONFIG: &str = include_str!("../res/glow/config.json");
+
+fn apply_glow_branding() -> bool {
+    let Ok(data) =
+        serde_json::from_str::<std::collections::HashMap<String, serde_json::Value>>(GLOW_CONFIG)
+    else {
+        log::error!("Glow Soporte: config.json invalido");
+        return false;
+    };
+    apply_custom_client_data(data);
+    true
+}
+
+fn apply_custom_client_data(
+    mut data: std::collections::HashMap<String, serde_json::Value>,
+) {
 
     if let Some(app_name) = data.remove("app-name") {
         if let Some(app_name) = app_name.as_str() {

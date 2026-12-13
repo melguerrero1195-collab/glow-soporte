@@ -1,0 +1,15 @@
+# Glow Soporte: compila los instaladores de Windows y macOS con tu marca.
+# Se corre a mano: pestaña Actions -> "Glow Soporte: compilar" -> Run workflow.
+# Los archivos quedan en Releases, en la version "glow".
+name: "Glow Soporte: compilar"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  compilar:
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: "glow"
