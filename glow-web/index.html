@@ -31,6 +31,7 @@
   footer { text-align:center; font-size:13px; color:var(--suave); margin-top:34px; }
   .huella{font-size:11px;color:#8a8399;text-align:center;margin:18px 0 0;word-break:break-all}
   .huella code{font-size:10.5px}
+  .nota-boton a{color:inherit}
 </style>
 </head>
 <body>
@@ -46,7 +47,14 @@
   <p class="intro">Con esta aplicación nuestro equipo puede ayudarte en tu computadora a distancia, de forma segura. Tú decides con quién compartes tu ID y contraseña.</p>
 
   <a class="boton" href="/GlowSoporte-Windows.exe" download>Descargar para Windows</a>
-  <div class="nota-boton">Windows 10 y 11 · 26 MB</div>
+  <div class="nota-boton">Windows 10 y 11 · {{TAM_EXE}}</div>
+<!--MAC-INICIO-->
+  <a class="boton" href="{{URL_MAC_CHIP}}" download>Descargar para Mac</a>
+  <div class="nota-boton">{{NOTA_MAC}} · {{TAM_MAC_CHIP}}</div>
+<!--INTEL-INICIO-->
+  <div class="nota-boton"><a href="/GlowSoporte-Mac-Intel.dmg" download>¿Tu Mac tiene procesador Intel? Descárgala aquí</a> · {{TAM_MAC_INTEL}}</div>
+<!--INTEL-FIN-->
+<!--MAC-FIN-->
 
   <div class="tarjeta">
     <h2>Cómo usarla</h2>
@@ -63,9 +71,25 @@
     Instala Glow Soporte solo si alguien de Glow Creativa te lo pidió, y descárgalo únicamente desde <b>soporte.glowcreativa.com</b>. Nunca compartas tu ID y contraseña con otras personas: nadie de Glow Creativa te los pedirá por llamada de un número desconocido.
   </div>
 
+<!--PRONTO-INICIO-->
   <div class="tarjeta mac">La versión para Mac estará disponible muy pronto.</div>
+<!--PRONTO-FIN-->
+<!--PASOSMAC-INICIO-->
+  <div class="tarjeta">
+    <h2>En Mac</h2>
+    <ol>
+      <li>Abre el archivo descargado y arrastra <b>Glow Soporte</b> a la carpeta <b>Aplicaciones</b>.</li>
+      <li>La primera vez, en Aplicaciones haz <b>clic derecho</b> sobre Glow Soporte, elige <b>Abrir</b> y confirma con <b>Abrir</b>. Si no aparece esa opción, ve a <b>Ajustes del Sistema → Privacidad y seguridad</b> y pulsa <b>Abrir de todos modos</b>.</li>
+<!--ROSETTA-INICIO-->
+      <li>Si tu Mac te pide instalar <b>Rosetta</b>, pulsa <b>Instalar</b>.</li>
+<!--ROSETTA-FIN-->
+      <li>En <b>Ajustes del Sistema → Privacidad y seguridad</b>, activa Glow Soporte en <b>Accesibilidad</b> y en <b>Grabación de pantalla</b>. Después cierra la aplicación y ábrela de nuevo.</li>
+      <li>Verás tu <b>ID</b> y una <b>contraseña</b>. Compártelos solo con tu contacto de Glow Creativa.</li>
+    </ol>
+  </div>
+<!--PASOSMAC-FIN-->
 
-  <p class="huella">Huella SHA-256 del archivo de Windows:<br><code>ed0ef64ab93430a26c423b380d9bfbaf7d4957618ae2b1666ac6aad374cdc6c5</code></p>
+  <p class="huella">Huellas SHA-256 de los archivos:<br>{{HUELLAS}}</p>
 
   <footer>Glow Creativa · glowcreativa.com</footer>
 </main>
