@@ -991,6 +991,14 @@ jobs:
       matrix:
         job:
           - {
+              target: x86_64-apple-darwin,
+              os: macos-26-intel, # Glow Soporte: tambien abre en Mac con chip Apple usando Rosetta
+              extra-build-args: "",
+              extra-cargo-features: "",
+              arch: x86_64,
+              vcpkg-triplet: x64-osx,
+            }
+          - {
               target: aarch64-apple-darwin,
               os: macos-14, # Glow Soporte: macos-15/26 arm64 no consiguen runner; macos-14 es Apple Silicon (M1)
               # extra-build-args: "--disable-flutter-texture-render", # disable this for mac, because we see a lot of users reporting flickering both on arm and x64, and we can not confirm if texture rendering has better performance if htere is no vram, https://github.com/rustdesk/rustdesk/issues/6296
@@ -1050,8 +1058,15 @@ jobs:
           popd
 
       - name: Install build runtime
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
         run: |
-          brew install llvm create-dmg
+          # Glow Soporte: en Intel no hay paquete listo de llvm y Homebrew lo compila por horas; Xcode ya trae clang.
+          if [ "${{ matrix.job.arch }}" = "x86_64" ]; then
+            brew install create-dmg
+          else
+            brew install llvm create-dmg
+          fi
           # pkg-config is handled in a separate step, because it may be already installed by `macos-latest`(14.7.1) runner
           if command -v pkg-config &>/dev/null; then
               echo "pkg-config is already installed"
