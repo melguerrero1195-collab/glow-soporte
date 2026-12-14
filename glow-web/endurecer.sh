@@ -25,6 +25,8 @@ grep -q BITACORA_LIMITE_MINUTO docker-compose.yml || sed -i 's#      TELEGRAM_CH
 
 # 3) Solo se recrean caddy y bitacora (hbbs/hbbr no se tocan).
 docker compose up -d --no-deps caddy bitacora
+# Caddy lee el Caddyfile solo al arrancar (admin off): se reinicia solo Caddy.
+docker compose restart caddy
 sleep 4
 code=$(curl -s -o /dev/null -w "%{http_code}" https://soporte.glowcreativa.com/ || true)
 if [ "$code" != "200" ]; then
@@ -33,7 +35,7 @@ if [ "$code" != "200" ]; then
   docker compose up -d --no-deps caddy bitacora; exit 1
 fi
 echo "pagina 200"
-curl -sI https://soporte.glowcreativa.com/ | grep -ci "strict-transport-security" | sed 's/^/encabezados /'
+{ curl -sI https://soporte.glowcreativa.com/ | grep -ci "strict-transport-security" || true; } | sed 's/^/encabezados /'
 
 # 4) Docker: si Docker se actualiza, los contenedores siguen vivos (no se cortan sesiones).
 if [ ! -f /etc/docker/daemon.json ]; then
