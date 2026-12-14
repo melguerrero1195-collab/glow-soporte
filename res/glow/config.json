@@ -26,11 +26,9 @@
     "enable-camera": "N",
     "hide-view-camera-menu": "Y",
     "hide-toolbar-view-camera": "Y",
-    "enable-terminal": "N",
-    "hide-terminal-menu": "Y",
-    "hide-toolbar-terminal": "Y",
     "enable-webrtc": "N",
-    "allow-insecure-tls-fallback": "N"
+    "allow-insecure-tls-fallback": "N",
+    "enable-terminal": "Y"
   },
   "default-settings": {
     "verification-method": "use-permanent-password",
