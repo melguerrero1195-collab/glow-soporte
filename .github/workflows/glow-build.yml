@@ -1,10 +1,12 @@
 # Glow Soporte: compila los instaladores de Windows y macOS con tu marca.
-# Se corre a mano: pestaña Actions -> "Glow Soporte: compilar" -> Run workflow.
+# Corre solo al subir cambios a la rama glow, o a mano: Actions -> "Glow Soporte: compilar" -> Run workflow.
 # Los archivos quedan en Releases, en la version "glow".
 name: "Glow Soporte: compilar"
 
 on:
   workflow_dispatch:
+  push:
+    branches: [glow]
 
 jobs:
   compilar:
