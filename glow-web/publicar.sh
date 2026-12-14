@@ -4,11 +4,16 @@ set -euo pipefail
 cd /opt/glow-soporte/servidor
 REPO=https://raw.githubusercontent.com/melguerrero1195-collab/glow-soporte/glow/glow-web
 REL=https://github.com/melguerrero1195-collab/glow-soporte/releases/download/glow
+# Huella del instalador revisado. Si el archivo de GitHub cambia, no se publica hasta revisarlo y poner la nueva huella aquí.
+SHA_EXE=${SHA_EXE:-ed0ef64ab93430a26c423b380d9bfbaf7d4957618ae2b1666ac6aad374cdc6c5}
+umask 022
 mkdir -p datos/descargas
 curl -fsSL "$REPO/index.html" -o datos/descargas/index.html
 curl -fsSL "$REPO/icono.svg"  -o datos/descargas/icono.svg
 curl -fsSL "$REL/rustdesk-1.5.5-x86_64.exe" -o datos/descargas/GlowSoporte-Windows.exe.tmp
+echo "$SHA_EXE  datos/descargas/GlowSoporte-Windows.exe.tmp" | sha256sum -c - || { rm -f datos/descargas/GlowSoporte-Windows.exe.tmp; echo "La huella no coincide: no publico este instalador."; exit 1; }
 mv datos/descargas/GlowSoporte-Windows.exe.tmp datos/descargas/GlowSoporte-Windows.exe
+echo "$SHA_EXE  GlowSoporte-Windows.exe" > datos/descargas/SHA256SUMS.txt
 ls -la datos/descargas
 
 # Caddy: servir la carpeta de descargas en lugar del 404 final (solo una vez).

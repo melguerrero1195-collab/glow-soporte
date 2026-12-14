@@ -11,8 +11,14 @@ on:
 permissions:
   contents: write
 
+# Solo una compilacion a la vez: si subes otro cambio, la anterior se cancela.
+concurrency:
+  group: glow-release
+  cancel-in-progress: true
+
 jobs:
   compilar:
+    if: github.ref == 'refs/heads/glow'
     permissions:
       contents: write
     uses: ./.github/workflows/flutter-build.yml
