@@ -1,0 +1,26 @@
+# Glow Soporte: compila solo la version para Mac con chip Apple (M1/M2/M3).
+# Corre al subir cambios a la rama glow-mac. No toca la compilacion de Windows.
+name: "Glow Soporte: Mac Apple Silicon"
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [glow-mac]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: glow-mac
+  cancel-in-progress: true
+
+jobs:
+  compilar:
+    if: github.ref == 'refs/heads/glow-mac'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: "glow"
