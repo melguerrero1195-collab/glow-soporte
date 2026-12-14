@@ -8,8 +8,13 @@ on:
   push:
     branches: [glow]
 
+permissions:
+  contents: write
+
 jobs:
   compilar:
+    permissions:
+      contents: write
     uses: ./.github/workflows/flutter-build.yml
     secrets: inherit
     with:
