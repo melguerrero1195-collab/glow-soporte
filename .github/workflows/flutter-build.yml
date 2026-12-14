@@ -1228,6 +1228,14 @@ jobs:
       - name: create unsigned dmg
         if: env.UPLOAD_ARTIFACT == 'true'
         run: |
+          # Glow Soporte: sin certificado de Apple, firma ad-hoc todo el paquete de forma pareja.
+          # Si quedan firmas mezcladas, macOS no deja cargar FlutterMacOS.framework ("different Team IDs").
+          APP=./flutter/build/macos/Build/Products/Release/GlowSoporte.app
+          codesign --remove-signature "$APP" || true
+          find "$APP/Contents/Frameworks" -depth \( -name "*.framework" -o -name "*.dylib" \) -print0 | xargs -0 -I{} codesign --force --sign - --timestamp=none {}
+          codesign --force --deep --sign - --timestamp=none "$APP"
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          codesign -dv "$APP" 2>&1 | grep -i "TeamIdentifier\|Signature"
           CREATE_DMG="$(command -v create-dmg)"
           CREATE_DMG="$(readlink -f "$CREATE_DMG")"
           sed -i -e 's/MAXIMUM_UNMOUNTING_ATTEMPTS=3/MAXIMUM_UNMOUNTING_ATTEMPTS=7/' "$CREATE_DMG"
